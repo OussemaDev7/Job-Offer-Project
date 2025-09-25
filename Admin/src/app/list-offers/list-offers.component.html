@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Table Editable | Adminto - Responsive Admin Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
+    <meta content="Coderthemes" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="wrapper">
+
+        <app-header [pageTitle]="'List Offer'"></app-header>
+        <!-- end Topbar -->
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <app-menu></app-menu>
+        <!-- Left Sidebar End -->
+
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="button-search-container">
+                                        <!-- Add Button -->
+                                        <a href="/AddOffer">
+                                            <button type="button" class="add-button">
+                                                <i class="mdi mdi-plus-thick"></i>
+                                            </button>
+                                        </a>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <!-- Dropdown to select category -->
+                                            <div class="dropdown">
+                                              <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                <i class="mdi mdi-filter"></i> {{ selectedCategory || 'Select Category' }}
+                                              </button>
+                                              <ul class="dropdown-menu">
+                                                <li *ngFor="let category of categories">
+                                                  <a class="dropdown-item" (click)="selectCategory(category)">{{ category }}</a>
+                                                </li>
+                                              </ul>
+                                            </div>
+                                          
+                                            <!-- Sort order buttons -->
+                                            <button class="btn btn-light" (click)="toggleSortOrder()">
+                                                <i *ngIf="sortOrder === 'desc'" class="mdi mdi-arrow-down text-dark"></i>
+                                                <i *ngIf="sortOrder === 'asc'" class="mdi mdi-arrow-up text-dark"></i>
+                                              </button>
+                                              
+                                            <!-- Apply filter button -->
+                                            <button class="btn btn-primary" (click)="applyFilter()">
+                                              Apply Filter
+                                            </button>
+                                          </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-centered mb-0" id="inline-editable">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Image</th>
+                                                    <th>socName</th>
+                                                    <th>description</th>
+                                                    <th>Experience</th>
+                                                    <th>Salary</th>
+                                                    <th>Address</th>
+                                                    <th>City</th>
+                                                    <th>Speciality</th>
+                                                    <th>Edit
+                                                    </th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody *ngFor="let offer of listOffer">
+                                                <tr>
+                                                    <td>{{ offer.id }}</td>
+                                                    <td><img [src]="offer.image" alt="Offer Image" width="80"
+                                                            height="80"></td>
+                                                    <td>{{ offer.socName }}</td>
+                                                    <td>{{ offer.description }}</td>
+                                                    <td>{{ offer.experience }}</td>
+                                                    <td>{{ offer.salary }}</td>
+                                                    <td>{{ offer.address }}</td>
+                                                    <td>{{ offer.city }}</td>
+                                                    <td>{{ offer.specialty }}</td>
+                                                    <td> <button id="edit" class="Btn"
+                                                            routerLink="/ModifyOffer/{{offer.id}}">Edit
+                                                            <svg class="svg" viewBox="0 0 512 512">
+                                                                <path
+                                                                    d="M410.3 231l11.3-11.3-33.9-33.9-62.1-62.1L291.7 89.8l-11.3 11.3-22.6 22.6L58.6 322.9c-10.4 10.4-18 23.3-22.2 37.4L1 480.7c-2.5 8.4-.2 17.5 6.1 23.7s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L387.7 253.7 410.3 231zM160 399.4l-9.1 22.7c-4 3.1-8.5 5.4-13.3 6.9L59.4 452l23-78.1c1.4-4.9 3.8-9.4 6.9-13.3l22.7-9.1v32c0 8.8 7.2 16 16 16h32zM362.7 18.7L348.3 33.2 325.7 55.8 314.3 67.1l33.9 33.9 62.1 62.1 33.9 33.9 11.3-11.3 22.6-22.6 14.5-14.5c25-25 25-65.5 0-90.5L453.3 18.7c-25-25-65.5-25-90.5 0zm-47.4 168l-144 144c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l144-144c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z">
+                                                                </path>
+                                                            </svg>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+
+                                        </table>
+                                    </div> <!-- end .table-responsive-->
+                                </div> <!-- end card-body -->
+                            </div> <!-- end card -->
+                        </div> <!-- end col -->
+                    </div> <!-- end row -->
+
+
+
+                </div> <!-- container -->
+
+            </div> <!-- content -->
+
+            <app-footer></app-footer>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+
+    </div>
+    <!-- END wrapper -->
+
+    <!-- Right Sidebar -->
+    <div class="offcanvas offcanvas-end right-bar" tabindex="-1" id="theme-settings-offcanvas">
+        <div data-simplebar class="h-100">
+
+            <div class="rightbar-title">
+                <a href="javascript:void(0);" class="right-bar-toggle float-end">
+                    <i class="mdi mdi-close"></i>
+                </a>
+                <h4 class="font-16 m-0 text-white">Theme Customizer</h4>
+            </div>
+
+            <!-- Tab panes -->
+            <div class="tab-content pt-0">
+
+                <div class="tab-pane active" id="settings-tab" role="tabpanel">
+
+                    <div class="p-3">
+                        <div class="alert alert-warning" role="alert">
+                            <strong>Customize </strong> the overall color scheme, Layout, etc.
+                        </div>
+
+                        <h6 class="fw-medium font-14 mt-4 mb-2 pb-1">Color Scheme</h6>
+                        <div class="form-check form-switch mb-1">
+                            <input type="checkbox" class="form-check-input" name="data-bs-theme" value="light"
+                                id="light-mode-check" />
+                            <label class="form-check-label" for="light-mode-check">Light Mode</label>
+                        </div>
+
+                        <div class="form-check form-switch mb-1">
+                            <input type="checkbox" class="form-check-input" name="data-bs-theme" value="dark"
+                                id="dark-mode-check" />
+                            <label class="form-check-label" for="dark-mode-check">Dark Mode</label>
+                        </div>
+
+                        <!-- Width -->
+                        <h6 class="fw-medium font-14 mt-4 mb-2 pb-1">Width</h6>
+                        <div class="form-check form-switch mb-1">
+                            <input type="checkbox" class="form-check-input" name="data-layout-width" value="fluid"
+                                id="fluid" />
+                            <label class="form-check-label" for="fluid-check">Fluid</label>
+                        </div>
+                        <div class="form-check form-switch mb-1">
+                            <input type="checkbox" class="form-check-input" name="data-layout-width" value="boxed"
+                                id="boxed" />
+                            <label class="form-check-label" for="boxed-check">Boxed</label>
+                        </div>
+
+                        <!-- Menu positions -->
+                        <h6 class="fw-medium font-14 mt-4 mb-2 pb-1">Menus (Leftsidebar and Topbar) Positon</h6>
+
+                        <div class="form-check form-switch mb-1">
+                            <input type="checkbox" class="form-check-input" name="data-leftbar-position" value="fixed"
+                                id="fixed-check" />
+                            <label class="form-check-label" for="fixed-check">Fixed</label>
+                        </div>
+
+                        <div class="form-check form-switch mb-1">
+                            <input type="checkbox" class="form-check-input" name="data-leftbar-position"
+                                value="scrollable" id="scrollable-check" />
+                            <label class="form-check-label" for="scrollable-check">Scrollable</label>
+                        </div>
+
+                        <div id="leftSidebar-color">
+                            <!-- Left Sidebar-->
+                            <h6 class="fw-medium font-14 mt-4 mb-2 pb-1">Left Sidebar Color</h6>
+
+                            <div class="form-check form-switch mb-1">
+                                <input type="checkbox" class="form-check-input" name="data-leftbar-color" value="light"
+                                    id="light" />
+                                <label class="form-check-label" for="light-check">Light</label>
+                            </div>
+
+                            <div class="form-check form-switch mb-1">
+                                <input type="checkbox" class="form-check-input" name="data-leftbar-color" value="dark"
+                                    id="dark" />
+                                <label class="form-check-label" for="dark-check">Dark</label>
+                            </div>
+
+                            <div class="form-check form-switch mb-1">
+                                <input type="checkbox" class="form-check-input" name="data-leftbar-color" value="brand"
+                                    id="brand" />
+                                <label class="form-check-label" for="brand-check">Brand</label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input type="checkbox" class="form-check-input" name="data-leftbar-color"
+                                    value="gradient" id="gradient" />
+                                <label class="form-check-label" for="gradient-check">Gradient</label>
+                            </div>
+                        </div>
+
+                        <div id="leftSidebar-size">
+
+                            <!-- size -->
+                            <h6 class="fw-medium font-14 mt-4 mb-2 pb-1">Left Sidebar Size</h6>
+
+                            <div class="form-check form-switch mb-1">
+                                <input type="checkbox" class="form-check-input" name="data-leftbar-size" value="default"
+                                    id="default-size-check" />
+                                <label class="form-check-label" for="default-size-check">Default</label>
+                            </div>
+
+                            <div class="form-check form-switch mb-1">
+                                <input type="checkbox" class="form-check-input" name="data-leftbar-size"
+                                    value="condensed" id="condensed-check" />
+                                <label class="form-check-label" for="condensed-check">Condensed <small>(Extra Small
+                                        size)</small></label>
+                            </div>
+
+                            <div class="form-check form-switch mb-1">
+                                <input type="checkbox" class="form-check-input" name="data-leftbar-size" value="compact"
+                                    id="compact-check" />
+                                <label class="form-check-label" for="compact-check">Compact <small>(Small
+                                        size)</small></label>
+                            </div>
+
+
+                            <!-- User info -->
+                            <h6 class="fw-medium font-14 mt-4 mb-2 pb-1">Sidebar User Info</h6>
+
+                            <div class="form-check form-switch mb-1">
+                                <input type="checkbox" class="form-check-input" name="data-leftbar-user" value="true"
+                                    id="sidebaruser-check" />
+                                <label class="form-check-label" for="sidebaruser-check">Enable</label>
+                            </div>
+                        </div>
+
+
+                        <!-- Topbar -->
+                        <h6 class="fw-medium font-14 mt-4 mb-2 pb-1">Topbar</h6>
+
+                        <div class="form-check form-switch mb-1">
+                            <input type="checkbox" class="form-check-input" name="data-topbar-color" value="dark"
+                                id="darktopbar-check" />
+                            <label class="form-check-label" for="darktopbar-check">Dark</label>
+                        </div>
+
+                        <div class="form-check form-switch mb-1">
+                            <input type="checkbox" class="form-check-input" name="data-topbar-color" value="light"
+                                id="lighttopbar-check" />
+                            <label class="form-check-label" for="lighttopbar-check">Light</label>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button class="btn btn-primary" id="reset-layout">Reset to Default</button>
+                            <a href="https://1.envato.market/adminto-admin" class="btn btn-danger mt-3"
+                                target="_blank"><i class="mdi mdi-basket me-1"></i> Purchase Now</a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div> <!-- end slimscroll-menu-->
+    </div>
+    <!-- /Right-bar -->
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+
+</body>
+
+
+<!-- Mirrored from coderthemes.com/adminto/layouts/tables-editable.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 14 Jan 2025 08:31:49 GMT -->
+
+</html>

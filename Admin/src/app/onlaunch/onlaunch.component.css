@@ -1,0 +1,208 @@
+/* ✨ Full-Screen Animated Background */
+.welcome-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    background: linear-gradient(-45deg, #0000009c, #000000, #000000);
+    background-size: 400% 400%;
+    animation: gradientMove 5s ease infinite;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* 🌟 Subtle Glowing Overlay */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 0;
+}
+
+/* 🏗 Centered Content */
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* 🎭 Logo with Pulsating Glow */
+.logo {
+    width: 300px;
+    height: 100px;
+    animation: pulse 2s infinite alternate ease-in-out, fadeIn 2s ease-in-out;
+}
+
+/* 🔥 Welcome Text with Slide-In Animation */
+.welcome-text {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    animation: slideIn 1.2s ease-in-out;
+}
+
+.welcome-text span {
+    color: #6200ff;
+    text-shadow: 0px 0px 15px #6200ff;
+}
+
+/* 🎤 Subtitle with Subtle Glow */
+.sub-text {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    opacity: 0.85;
+    text-shadow: 0px 0px 8px rgba(255, 255, 255, 0.432);
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* 🎞️ Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    to {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+@keyframes progressAnim {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.fade-out {
+    animation: fadeOut 1s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* From Uiverse.io by adamgiebl */
+.loader {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: 25px 25px 75px rgba(0, 0, 0, 0.55);
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.loader::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    background: transparent;
+    border: 1px dashed #444;
+    border-radius: 50%;
+    box-shadow: inset -5px -5px 25px rgba(0, 0, 0, 0.25),
+        inset 5px 5px 35px rgba(0, 0, 0, 0.25);
+}
+
+.loader::after {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px dashed #444;
+    box-shadow: inset -5px -5px 25px rgba(0, 0, 0, 0.25),
+        inset 5px 5px 35px rgba(0, 0, 0, 0.25);
+}
+
+.loader span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    background: transparent;
+    transform-origin: top left;
+    animation: radar81 2s linear infinite;
+    border-top: 1px dashed #e8a87c;
+}
+
+.loader span::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #7400b8;
+    transform-origin: top left;
+    transform: rotate(-55deg);
+    filter: blur(30px) drop-shadow(20px 20px 20px #7400b8);
+}
+
+@keyframes radar81 {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-mode="light" class="scroll-smooths group" data-theme-color="violet">
+
+<head>
+    <meta charset="utf-8" />
+    <title>index-1 | Jobcy - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta content="Tailwind Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="" name="Themesbrand" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+</head>
+
+<body class="bg-white dark:bg-neutral-800">
+    <app-menu></app-menu>
+    <div class="main-content">
+        <div class="page-content">
+            <!-- start home -->
+            <section
+                class="relative bg-opacity-10 py-28 dark:bg-violet-900 group-data-[theme-color=violet]:bg-violet-500/20 group-data-[theme-color=sky]:bg-sky-500/20 group-data-[theme-color=red]:bg-red-500/20 group-data-[theme-color=green]:bg-green-500/20 group-data-[theme-color=pink]:bg-pink-500/20 group-data-[theme-color=blue]:bg-blue-500/20">
+                <div class="container mx-auto">
+                    <div class="grid items-center grid-cols-12 rtl:gap-10">
+                        <div class="col-span-12 lg:col-span-7">
+                            <div class="mb-3 ltr:mr-14 rtl:ml-14">
+                                <h5 class="mb-3 text-sm text-gray-900 uppercase dark:text-gray-50">We have
+                                    +{{totalOffers}} live
+                                    jobs</h5>
+                                <h1 class="mb-3 text-5xl font-semibold leading-tight text-gray-900 dark:text-gray-50">
+                                    Find your dream jobs <br> with <span
+                                        class="font-bold group-data-[theme-color=violet]:text-violet-500 group-data-[theme-color=sky]:text-sky-500 group-data-[theme-color=red]:text-red-500 group-data-[theme-color=green]:text-green-500 group-data-[theme-color=pink]:text-pink-500 group-data-[theme-color=blue]:text-blue-500">TalentHub</span>
+                                </h1>
+                                <p class="text-lg font-light text-gray-500 whitespace-pre-line dark:text-gray-300">Find
+                                    jobs, create trackable resumes send your application.<br>Carefully crafted after
+                                    analyzing the needs of different
+                                    industries.</p>
+                            </div>
+                            <form action="#">
+                                <div class="registration-form">
+                                    <div class="grid grid-cols-12">
+                                        <div class="col-span-12 xl:col-span-12">
+                                            <div class="h-full mt-3">
+                                                <button
+                                                    class="btn group-data-[theme-color=violet]:bg-violet-500 group-data-[theme-color=sky]:bg-sky-500 group-data-[theme-color=red]:bg-red-500 group-data-[theme-color=green]:bg-green-500 group-data-[theme-color=pink]:bg-pink-500 group-data-[theme-color=blue]:bg-blue-500 border rounded-lg border-transparent  w-full py-[18px] text-white"
+                                                    type="submit" routerLink="/offer"><i
+                                                        class="uil uil-search me-1"></i> Check Offers</button>
+                                            </div>
+                                        </div><!--end col-->
+                                    </div><!--end row-->
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-span-5">
+                            <div class="mt-5">
+                                <img src="assets/images/process-02.png" alt="" class="mb-5 home-img max-w-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <img src="assets/images/bg-shape.png" alt="" class="absolute block -bottom-5 dark:hidden">
+                <img src="assets/images/bg-shape-dark.png" alt="" class="absolute hidden -bottom-5 dark:block">
+            </section>
+            <!-- end home -->
+
+            <!-- start specialties -->
+            <section class="py-20 dark:bg-neutral-800">
+                <div class="container mx-auto">
+                    <div class="grid grid-cols-1 gap-5">
+                        <div class="text-center">
+                            <h5 class="mb-3 text-3xl text-gray-900 dark:text-gray-50">Browsing Jobs Specialties</h5>
+                            <p class="mb-5 text-gray-500 whitespace-pre-line dark:text-gray-300">Here we have our most
+                                popular specialties</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-5">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-4"
+                            *ngFor="let specialty of getKeys(offersBySpecialty)">
+                            <div class="mt-4">
+                                <div
+                                    class="px-6 py-5 transition-all duration-500 ease-in-out cursor-pointer lg:py-10 hover:-translate-y-2">
+                                    <div
+                                        class="group-data-[theme-color=violet]:bg-violet-500/20 rounded-lg text-center leading-[4.4] mx-auto dark:bg-violet-900">
+                                        <img src="assets/images/job-offer-featured.png" height="10" width="360" class="mx-auto img-fluid rounded-3">
+                                    </div>
+                                    <div class="mt-4 text-center">
+                                        <a href="job-categories.html" class="text-gray-900">
+                                            <h5 class="text-lg dark:text-gray-50"> {{ specialty }}</h5>
+                                        </a>
+                                        <p class="mt-1 font-medium text-gray-500 dark:text-gray-300">{{
+                                            offersBySpecialty[specialty] }} Offers</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1">
+                        <div class="mt-5 text-center">
+                            <button href="#" class="button" style="--clr: #7808d0" routerLink="/offer">
+                                <span class="button__icon-wrapper">
+                                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                        class="button__icon-svg" width="10">
+                                        <path
+                                            d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                            fill="currentColor"></path>
+                                    </svg>
+
+                                    <svg viewBox="0 0 14 15" fill="none" width="10" xmlns="http://www.w3.org/2000/svg"
+                                        class="button__icon-svg button__icon-svg--copy">
+                                        <path
+                                            d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                            fill="currentColor"></path>
+                                    </svg>
+                                </span>
+                                Explore All
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end specialties -->
+
+            <!-- start job list -->
+            <section class="py-20 bg-gray-50 dark:bg-neutral-700">
+                <div class="container mx-auto">
+                    <div class="grid grid-cols-1 gap-5">
+                        <div class="mb-5 text-center">
+                            <h5 class="mb-3 text-3xl text-gray-900 dark:text-gray-50">Latest Added Job Offers</h5>
+                        </div>
+                    </div>
+                    <div class="nav-tabs chart-tabpill">
+                        <div class="grid grid-cols-12">
+                        </div>
+                        <div class="tab-content">
+                            <div class="block w-full tab-pane" id="recent-job">
+                                <div class="pt-8 ">
+                                    <div class="space-y-8">
+                                        <div *ngFor="let offer of listOffer"
+                                            class="relative mt-4 overflow-hidden transition-all duration-500 ease-in-out bg-white border rounded-md border-gray-100/50 group/jobs group-data-[theme-color=violet]:hover:border-violet-500 group-data-[theme-color=sky]:hover:border-sky-500 group-data-[theme-color=red]:hover:border-red-500 group-data-[theme-color=green]:hover:border-green-500 group-data-[theme-color=pink]:hover:border-pink-500 group-data-[theme-color=blue]:hover:border-blue-500 hover:-translate-y-2 dark:bg-neutral-900 dark:border-neutral-600 ">
+                                            <div
+                                                class="w-48 absolute -top-[5px] -left-20 -rotate-45 group-data-[theme-color=violet]:bg-violet-500/20 group-data-[theme-color=sky]:bg-sky-500/20 group-data-[theme-color=red]:bg-red-500/20 group-data-[theme-color=green]:bg-green-500/20 group-data-[theme-color=pink]:bg-pink-500/20 group-data-[theme-color=blue]:bg-blue-500/20 group-data-[theme-color=violet]:group-hover/jobs:bg-violet-500 group-data-[theme-color=sky]:group-hover/jobs:bg-sky-500 group-data-[theme-color=red]:group-hover/jobs:bg-red-500 group-data-[theme-color=green]:group-hover/jobs:bg-green-500 group-data-[theme-color=pink]:group-hover/jobs:bg-pink-500 group-data-[theme-color=blue]:group-hover/jobs:bg-blue-500 transition-all duration-500 ease-in-out p-[6px] text-center dark:bg-violet-500/20">
+                                                <a href="javascript:void(0)" class="text-2xl text-white align-middle"><i
+                                                        class="mdi mdi-star"></i></a>
+                                            </div>
+                                            <div class="p-4">
+                                                <div class="grid items-center grid-cols-12">
+                                                    <div class="col-span-12 lg:col-span-2">
+                                                        <div class="mb-4 text-center mb-md-0">
+                                                            <img [src]="offer.image" alt=""
+                                                                class="mx-auto img-fluid rounded-3" width="150">
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+                                                    <div class="col-span-12 lg:col-span-3">
+                                                        <div class="mb-2 mb-md-0">
+                                                            <h5 class="mb-1 fs-18 dark:text-gray-50">{{offer.socName}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+                                                    <div class="col-span-12 lg:col-span-3">
+                                                        <div class="mb-2 lg:flex">
+                                                            <div class="flex-shrink-0">
+                                                                <i
+                                                                    class="mr-1 group-data-[theme-color=violet]:text-violet-500 group-data-[theme-color=sky]:text-sky-500 group-data-[theme-color=red]:text-red-500 group-data-[theme-color=green]:text-green-500 group-data-[theme-color=pink]:text-pink-500 group-data-[theme-color=blue]:text-blue-500 mdi mdi-map-marker"></i>
+                                                            </div>
+                                                            <p class="mb-0 text-gray-500 dark:text-gray-300">{{offer.address}}</p>
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+                                                    <div class="col-span-12 lg:col-span-2">
+                                                        <div>
+                                                            <p class="mb-2 text-gray-500 dark:text-gray-300"><span
+                                                                    class="group-data-[theme-color=violet]:text-violet-500 group-data-[theme-color=sky]:text-sky-500 group-data-[theme-color=red]:text-red-500 group-data-[theme-color=green]:text-green-500 group-data-[theme-color=pink]:text-pink-500 group-data-[theme-color=blue]:text-blue-500"></span>{{offer.salary}}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+                                                    <div class="col-span-12 lg:col-span-2">
+                                                        <div class="mb-0 text-gray-500 dark:text-gray-300">
+                                                            <p>{{offer.city}}</p>
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+                                                </div>
+                                                <!--end row-->
+                                            </div>
+                                            <div class="p-3 bg-gray-50 dark:bg-neutral-700">
+                                                <div class="grid grid-cols-12">
+                                                    <div class="col-span-12 lg:col-span-10">
+                                                        <div>
+                                                            <p class="mb-0 text-gray-500 dark:text-gray-300"><span
+                                                                    class="text-gray-900 dark:text-gray-50">Required Experience
+                                                                    :</span> {{offer.experience}}</p>
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+                                                    <div class="col-span-3 lg:col-span-2">
+                                                        <div class="text-start text-md-end dark:text-gray-50">
+                                                            <button type="submit" (click)="apply(offer.id)" *ngIf="IsloggedIn">Apply</button>
+                                                            <button type="submit" routerLink="" *ngIf="!IsloggedIn">Login to apply</button>
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+                                                </div>
+                                                <!--end row-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="grid grid-cols-1">
+                            <div class="text-center">
+                                <a href="/offer"
+                                    class="text-white border-transparent group-data-[theme-color=violet]:bg-violet-500 group-data-[theme-color=sky]:bg-sky-500 group-data-[theme-color=red]:bg-red-500 group-data-[theme-color=green]:bg-green-500 group-data-[theme-color=pink]:bg-pink-500 group-data-[theme-color=blue]:bg-blue-500 btn focus:ring focus:ring-custom-500/20">View
+                                    More <i class="uil uil-arrow-right ms-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end job list -->
+            <!-- start blog -->
+            <section class="py-20 bg-gray-50 dark:bg-neutral-700">
+                <div class="container mx-auto">
+                    <div class="grid grid-cols-1 gap-5">
+                        <div class="mb-5 text-center">
+                            <h3 class="mb-3 text-3xl text-gray-900 dark:text-gray-50">Quick Career Tips</h3>
+                            <p class="mb-5 text-gray-500 whitespace-pre-line dark:text-gray-300">Here Are Some guides
+                                and tips to start your career <br> Check them out </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-5">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-4">
+                            <div
+                                class="p-2 mt-3 transition-all duration-500 bg-white rounded shadow-lg shadow-gray-100/50 card dark:bg-neutral-800 dark:shadow-neutral-600/20 group/blog">
+                                <div class="relative overflow-hidden">
+                                    <img src="assets/images/course.jpg" alt="" class="rounded">
+                                    <div
+                                        class="absolute inset-0 hidden transition-all duration-500 rounded-md bg-black/30 group-hover/blog:block">
+                                    </div>
+                                    <div
+                                        class="hidden text-white transition-all duration-500 top-2 left-2 group-hover/blog:block author group-hover/blog:absolute">
+                                        <p class="mb-0 "><i class="mdi mdi-account text-light"></i> <a
+                                                href="javascript:void(0)" class="text-light user">Ali Abdaal</a></p>
+                                        <p class="mb-0 text-light date"><i class="mdi mdi-calendar-check"></i> 12 janv. 2023</p>
+                                    </div>
+                                    <div
+                                        class="hidden bottom-2 right-2 group-hover/blog:block author group-hover/blog:absolute">
+                                        <ul class="mb-0 list-unstyled">
+                                            <li class="list-inline-item"><a href="javascript:void(0)"
+                                                    class="text-white"><i class="mdi mdi-heart-outline me-1"></i>86K</a>
+                                            </li>
+                                            <li class="list-inline-item"><a href="javascript:void(0)"
+                                                    class="text-white"><i class="mdi mdi-comment-outline me-1"></i>
+                                                    1539</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <a href="blog-details.html" class="primary-link">
+                                        <h5 class="mb-1 text-gray-900 fs-17 dark:text-gray-50">How to Find a Career You Genuinely Love</h5>
+                                    </a>
+                                    <p class="mb-3 text-gray-500 dark:text-gray-300">It can be really daunting knowing how to approach your career, so in this video I go through 7 career tips that helps through choosing your carrer.</p>
+                                    <a href="https://www.youtube.com/watch?v=O3m14PVOq_g"
+                                        class="font-medium group-data-[theme-color=violet]:text-violet-500 group-data-[theme-color=sky]:text-sky-500 group-data-[theme-color=red]:text-red-500 group-data-[theme-color=green]:text-green-500 group-data-[theme-color=pink]:text-pink-500 group-data-[theme-color=blue]:text-blue-500">Watch Video<i class="align-middle mdi mdi-chevron-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 lg:col-span-4">
+                            <div
+                                class="p-2 mt-3 transition-all duration-500 bg-white rounded shadow-lg shadow-gray-100/50 card dark:bg-neutral-800 dark:shadow-neutral-600/20 group/blog">
+                                <div class="relative overflow-hidden">
+                                    <img src="assets/images/interview.jpg" alt="" class="rounded">
+                                    <div
+                                        class="absolute inset-0 hidden transition-all duration-500 rounded-md bg-black/30 group-hover/blog:block">
+                                    </div>
+                                    <div
+                                        class="hidden text-white transition-all duration-500 top-2 left-2 group-hover/blog:block author group-hover/blog:absolute">
+                                        <p class="mb-0 "><i class="mdi mdi-account text-light"></i> <a
+                                                href="javascript:void(0)" class="text-light user">Study Koro</a></p>
+                                        <p class="mb-0 text-light date"><i class="mdi mdi-calendar-check"></i> 29 mai 2022</p>
+                                    </div>
+                                    <div
+                                        class="hidden bottom-2 right-2 group-hover/blog:block author group-hover/blog:absolute">
+                                        <ul class="mb-0 list-unstyled">
+                                            <li class="list-inline-item"><a href="javascript:void(0)"
+                                                    class="text-white"><i class="mdi mdi-heart-outline me-1"></i>500K</a>
+                                            </li>
+                                            <li class="list-inline-item"><a href="javascript:void(0)"
+                                                    class="text-white"><i class="mdi mdi-comment-outline me-1"></i>
+                                                    4k</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <a class="primary-link">
+                                        <h5 class="mb-1 text-gray-900 fs-17 dark:text-gray-50">Job Interview Conversation In English | Job Interview Questions And Answers | Job Interview |</h5>
+                                    </a>
+                                    <p class="mb-3 text-gray-500 dark:text-gray-300"> This video will help you to learn how to continue job interview conversations in english. </p>
+                                    <br>
+                                    <a href="https://www.youtube.com/watch?v=YD5KDnGc3YI"
+                                        class="font-medium group-data-[theme-color=violet]:text-violet-500 group-data-[theme-color=sky]:text-sky-500 group-data-[theme-color=red]:text-red-500 group-data-[theme-color=green]:text-green-500 group-data-[theme-color=pink]:text-pink-500 group-data-[theme-color=blue]:text-blue-500">Watch Video <i class="align-middle mdi mdi-chevron-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 lg:col-span-4">
+                            <div
+                                class="p-2 mt-3 transition-all duration-500 bg-white rounded shadow-lg shadow-gray-100/50 card dark:bg-neutral-800 dark:shadow-neutral-600/20 group/blog">
+                                <div class="relative overflow-hidden">
+                                    <img src="assets/images/resume.jpg" alt="" class="rounded">
+                                    <div
+                                        class="absolute inset-0 hidden transition-all duration-500 rounded-md bg-black/30 group-hover/blog:block">
+                                    </div>
+                                    <div
+                                        class="hidden text-white transition-all duration-500 top-2 left-2 group-hover/blog:block author group-hover/blog:absolute">
+                                        <p class="mb-0 "><i class="mdi mdi-account text-light"></i> <a
+                                                href="javascript:void(0)" class="text-light user">The Urban Fight</a></p>
+                                        <p class="mb-0 text-light date"><i class="mdi mdi-calendar-check"></i>23 oct. 2018</p>
+                                    </div>
+                                    <div
+                                        class="hidden bottom-2 right-2 group-hover/blog:block author group-hover/blog:absolute">
+                                        <ul class="mb-0 list-unstyled">
+                                            <li class="list-inline-item"><a href="javascript:void(0)"
+                                                    class="text-white"><i class="mdi mdi-heart-outline me-1"></i> 314K</a>
+                                            </li>
+                                            <li class="list-inline-item"><a href="javascript:void(0)"
+                                                    class="text-white"><i class="mdi mdi-comment-outline me-1"></i>
+                                                    4k</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <a class="primary-link">
+                                        <h5 class="mb-1 text-gray-900 fs-17 dark:text-gray-50">How to Write a Resume | For Freshers & Experienced People (Step-by-Step Tutorial)</h5>
+                                    </a>
+                                    <p class="mb-3 text-gray-500 dark:text-gray-300">Writing a resume sound complicated, that’s why I am here. In this video we're gonna through every step to write your resume correctly!</p>
+                                    <a href="https://www.youtube.com/watch?v=y8YH0Qbu5h4"
+                                        class="font-medium group-data-[theme-color=violet]:text-violet-500 group-data-[theme-color=sky]:text-sky-500 group-data-[theme-color=red]:text-red-500 group-data-[theme-color=green]:text-green-500 group-data-[theme-color=pink]:text-pink-500 group-data-[theme-color=blue]:text-blue-500">Watch Video<i class="align-middle mdi mdi-chevron-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end blog -->
+        </div>
+    </div>
+    <app-footer></app-footer>
+</body>
+
+</html>

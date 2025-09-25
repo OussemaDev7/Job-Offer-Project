@@ -1,0 +1,16 @@
+
+.btn1{
+    color: white;
+}
+.btn{
+    margin-left: 35%;
+    color: grey;
+}
+.btn:hover{
+    color: white;
+}
+.highlight {
+    background-color: yellow;
+    font-weight: bold;
+    padding: 2px;
+  }

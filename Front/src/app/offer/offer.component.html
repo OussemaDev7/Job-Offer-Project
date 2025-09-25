@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-mode="light" class="scroll-smooths group" data-theme-color="violet">
+
+<head>
+  <meta charset="utf-8" />
+  <title>index-1 | Jobcy - Admin & Dashboard Template</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta content="Tailwind Multipurpose Admin & Dashboard Template" name="description" />
+  <meta content="" name="Themesbrand" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+</head>
+
+<body class="bg-white dark:bg-neutral-800">
+  <app-menu></app-menu>
+  <div class="main-content">
+    <div class="page-content">
+      <!-- Top Section (unchanged) -->
+      <section
+        class="pt-44 pb-28 group-data-[theme-color=violet]:bg-violet-500 group-data-[theme-color=sky]:bg-sky-500 group-data-[theme-color=red]:bg-red-500 group-data-[theme-color=green]:bg-green-500 group-data-[theme-color=pink]:bg-pink-500 group-data-[theme-color=blue]:bg-blue-500 dark:bg-neutral-900 bg-[url('../images/home/page-title.html')] bg-center bg-cover relative">
+        <div class="container mx-auto">
+          <div class="grid">
+            <div class="col-span-12">
+              <div class="text-center text-white">
+                <h3 class="mb-4 text-[26px]">Offers</h3>
+                <div class="page-next">
+                  <nav class="inline-block" aria-label="breadcrumb text-center">
+                    <ol class="flex justify-center text-sm font-medium uppercase">
+                      <li><a href="/home">Home</a></li>
+                      <li>
+                        <i class="bx bxs-chevron-right align-middle px-2.5"></i>
+                        <a href="javascript:void(0)">Offers</a>
+                      </li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img src="assets/images/about/shape.png" alt="" class="absolute block bg-cover -bottom-0 dark:hidden">
+        <img src="assets/images/about/shape-dark.png" alt="" class="absolute hidden bg-cover -bottom-0 dark:block">
+      </section>
+      <!-- End Top Section -->
+
+      <!-- Start grid -->
+      <section class="py-24"><br>
+        <div class="w-full px-4">
+
+          <div class="mb-6 flex flex-wrap items-center gap-4 justify-center">
+            <!-- Search Category Dropdown -->
+            <div class="relative">
+              <select [(ngModel)]="searchField"
+                class="border border-gray-300 text-gray-700 dark:text-gray-300 dark:bg-neutral-800 dark:border-gray-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition duration-300">
+                <option value="socName">Job Title</option>
+                <option value="specialty">Job Specialty</option>
+                <option value="experience">Experience</option>
+                <option value="address">Address</option>
+                <option value="city">City</option>
+              </select>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-64">
+              <input type="text" [(ngModel)]="searchTerm" placeholder="Enter search term..."
+                class="w-full border border-gray-300 text-gray-700 dark:text-gray-300 dark:bg-neutral-800 dark:border-gray-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition duration-300">
+            </div>
+
+            <!-- Search Button -->
+            <button (click)="searchOffers()"
+              class="bg-violet-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-violet-700 transition duration-300">
+              🔍 Search
+            </button>
+          </div>
+
+          <!-- 
+            NOTE: Added 'items-stretch' so all columns in a row match the tallest card.
+            Also consider adding a uniform gap (e.g. 'gap-6') if you prefer more consistent spacing.
+          -->
+          <div class="grid grid-cols-12 md:gap-12 gap-y-12 md:gap-y-0 items-stretch">
+            <div class="col-span-12 lg:col-span-3" 
+                 *ngFor="let offer of paginatedOffers">
+              
+              <!-- 
+                Make the card 'h-full flex flex-col' so it fills the entire column
+                and we can push the button to the bottom with 'mt-auto' 
+              -->
+              <div
+                class="p-2 transition-all duration-500 bg-white rounded-md shadow-md hover:-translate-y-2 dark:bg-transparent dark:shadow-none 
+                       h-full flex flex-col">
+                
+                <div class="relative w-full overflow-hidden embed-responsive embed-responsive-21by9" style="padding:0%">
+                  <img [src]="offer.image" class="mx-auto img-fluid rounded-3 same-size" />
+                </div>
+                
+                <!-- Wrap the content in a flex container, so we can push the button down -->
+                <div class="p-5 flex flex-col flex-grow">
+                  <!-- Job Title: highlight if searching by 'socName' -->
+                  <h6 class="text-gray-900 dark:text-white text-17">
+                    <span [innerHTML]="offer.socName | highlight:(searchField === 'socName' ? searchTerm : '')"></span>
+                  </h6>
+
+                  <!-- Description: highlight if searching by 'description' -->
+                  <ul class="flex justify-between mb-3 list-inline">
+                    <li>
+                      <p class="mb-0 text-gray-500 dark:text-gray-300">
+                        <span [innerHTML]="offer.description | highlight:(searchField === 'description' ? searchTerm : '')"></span>
+                      </p>
+                    </li>
+                  </ul>
+
+                  
+
+                  <!-- Other fields -->
+                  <h6 class="text-gray-900 dark:text-white text-17">Required Experience</h6>
+                  <hr />
+                  <p class="mt-2 text-gray-500 dark:text-gray-300">
+                    <span [innerHTML]="offer.experience | highlight:(searchField === 'experience' ? searchTerm : '')"></span>
+                  </p>
+
+                  <h6 class="text-gray-900 dark:text-white text-17">Job Salary</h6>
+                  <hr />
+                  <p class="mt-2 text-gray-500 dark:text-gray-300">
+                    {{ offer.salary }}
+                  </p>
+
+                  <h6 class="text-gray-900 dark:text-white text-17">Job Address</h6>
+                  <hr />
+                  <p class="mt-2 text-gray-500 dark:text-gray-300">
+                    <span [innerHTML]="offer.address | highlight:(searchField === 'address' ? searchTerm : '')"></span>
+                  </p>
+
+                  <h6 class="text-gray-900 dark:text-white text-17">The City</h6>
+                  <hr />
+                  <p class="mt-2 text-gray-500 dark:text-gray-300">
+                    <span [innerHTML]="offer.city | highlight:(searchField === 'city' ? searchTerm : '')"></span>
+                  </p>
+                  <h6 class="text-gray-900 dark:text-white text-17">Job Specialty</h6>
+                  <hr />
+                  <!-- Job Specialty: highlight if searching by 'specialty' -->
+                  <p class="text-gray-500 dark:text-white text-17">
+                    <span [innerHTML]="offer.specialty | highlight:(searchField === 'specialty' ? searchTerm : '')"></span>
+                  </p>
+
+                  
+                  <!-- Use 'mt-auto' to push these buttons to the bottom of the card -->
+                  <div class="mt-auto">
+                    <p class="mt-2 text-gray-500 dark:text-gray-300">If you're interested, apply now !!</p>
+                    <button type="submit" class="btn btn-secondary" (click)="apply(offer.id)" *ngIf="IsloggedIn">
+                      Apply
+                    </button>
+                    <button type="submit" class="btn btn-secondary" routerLink="/login" *ngIf="!IsloggedIn">
+                      Login to apply
+                    </button>
+                  </div>
+                  <p class="mt-2 text-gray-500 dark:text-gray-300">Added on {{ currentDate }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- START: Dynamic Pagination (unchanged) -->
+          <ul class="flex justify-center gap-2 mt-14">
+            <!-- Previous Page Arrow -->
+            <li class="w-12 h-12 text-center border rounded-full cursor-pointer border-gray-100/50 dark:border-zinc-600 dark:border-gray-100/20"
+                (click)="goToPage(currentPage - 1)" [class.cursor-not-allowed]="currentPage === 1">
+              <a [class.cursor-auto]="currentPage === 1">
+                <i class="mdi mdi-chevron-double-left text-16 leading-[2.8] dark:text-gray-50"></i>
+              </a>
+            </li>
+
+            <!-- Page Numbers -->
+            <li *ngFor="let page of pages" (click)="goToPage(page)"
+                [ngClass]="{
+                  'w-12 h-12 text-center text-white border border-transparent rounded-full cursor-pointer group-data-[theme-color=violet]:bg-violet-500': page === currentPage
+                }">
+              <a class="text-16 leading-[2.8] dark:text-white" href="javascript:void(0)"><p >
+                {{ page }}</p>
+              </a>
+            </li>
+
+            <!-- Next Page Arrow -->
+            <li class="w-12 h-12 text-center border rounded-full cursor-pointer border-gray-100/50 dark:border-zinc-600 dark:border-gray-100/20"
+                (click)="goToPage(currentPage + 1)" [class.cursor-not-allowed]="currentPage === totalPages">
+              <a [class.cursor-auto]="currentPage === totalPages">
+                <i class="mdi mdi-chevron-double-right text-16 leading-[2.8]"></i>
+              </a>
+            </li>
+          </ul>
+          <br>
+          <!-- END: Dynamic Pagination -->
+
+        </div>
+      </section>
+      <!-- End grid -->
+    </div>
+  </div>
+  <app-footer></app-footer>
+</body>
+</html>

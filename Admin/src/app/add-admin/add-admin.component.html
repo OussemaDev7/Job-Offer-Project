@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Form Components | Adminto - Responsive Admin Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
+    <meta content="Coderthemes" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+</head>
+
+<body>
+    <app-header [pageTitle]="'Add Admin'"></app-header>
+    <app-menu></app-menu>
+    <div class="content-page">
+        <div class="content">
+            <!-- Start Content-->
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <form (ngSubmit)="addNewAdmin()" [formGroup]="adminForm">
+                                            <div class="mb-3">
+                                                <label for="simpleinput" class="form-label">First Name</label>
+                                                <input type="text" id="simpleinput" class="form-control"
+                                                    formControlName="firstName" placeholder="Enter your first name">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="simpleinput" class="form-label">Last Name</label>
+                                                <input type="text" id="simpleinput" class="form-control"
+                                                    formControlName="lastName" placeholder="Enter your last name">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="example-email" class="form-label">Email</label>
+                                                <input type="email" id="example-email" name="example-email"
+                                                    class="form-control" placeholder="Enter your email"
+                                                    formControlName="email">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="password" class="form-label">Password</label>
+                                                <div class="input-group input-group-merge">
+                                                    <input type="password" id="password" class="form-control"
+                                                        placeholder="Enter your password" formControlName="password">
+                                                    <div class="input-group-text" data-password="false">
+                                                        <span class="password-eye"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="example-select" class="form-label">Select Role</label>
+                                                <select class="form-select" id="example-select" formControlName="role">
+                                                    <option value="">-------</option>
+                                                    <option value="Super Admin">Super Admin</option>
+                                                    <option value="Sub Admin">Sub Admin</option>
+                                                </select>
+                                            </div>
+                                            <span [innerHTML]="this.messageCommande"></span>
+                                            <div class="button-container">
+                                                <button class="view" routerLink="/ListAdmin">
+                                                    <span></span>
+                                                </button>
+                                                <button type="submit" class="button">
+                                                    <span class="button__text">Add Admin</span>
+                                                    <span class="button__icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                                            viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round"
+                                                            stroke-linecap="round" stroke="currentColor" height="24"
+                                                            fill="none" class="svg">
+                                                            <line y2="19" y1="5" x2="12" x1="12"></line>
+                                                            <line y2="12" y1="12" x2="19" x1="5"></line>
+                                                        </svg>
+                                                    </span>
+                                                </button>
+                                            </div>
+
+                                        </form>
+                                    </div> <!-- end col -->
+
+
+                                </div>
+                                <!-- end row-->
+
+                            </div> <!-- end card-body -->
+                        </div> <!-- end card -->
+                    </div><!-- end col -->
+                </div>
+            </div> <!-- container -->
+        </div> <!-- content -->
+    </div>
+    <app-footer></app-footer>
+</body>
+
+
+</html>

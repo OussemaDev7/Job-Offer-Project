@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
+    <meta content="Coderthemes" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+</head>
+
+<body>
+        <app-header [pageTitle]="'List Application'"></app-header>
+        <!-- ========== Left Sidebar Start ========== -->
+        <app-menu></app-menu>
+        <!-- Left Sidebar End -->
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+        <div class="content-page">
+            <div class="content">
+                <!-- Start Content-->
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="button-search-container">
+                                        <!-- Add Button -->
+                                        <a href="">
+                                        </a>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <!-- Dropdown to select category -->
+                                            <div class="dropdown">
+                                              <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                <i class="mdi mdi-filter"></i> {{ selectedCategory || 'Select Category' }}
+                                              </button>
+                                              <ul class="dropdown-menu">
+                                                <li *ngFor="let category of categories">
+                                                  <a class="dropdown-item" (click)="selectCategory(category)">{{ category }}</a>
+                                                </li>
+                                              </ul>
+                                            </div>
+                                            <!-- Sort order buttons -->
+                                            <button class="btn btn-light" (click)="toggleSortOrder()">
+                                                <i *ngIf="sortOrder === 'desc'" class="mdi mdi-arrow-down text-dark"></i>
+                                                <i *ngIf="sortOrder === 'asc'" class="mdi mdi-arrow-up text-dark"></i>
+                                              </button>
+                                            <!-- Apply filter button -->
+                                            <button class="btn btn-primary" (click)="applyFilter()">
+                                              Apply Filter
+                                            </button>
+                                          </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-centered mb-0" id="inline-editable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Candidate </th>
+                                                    <th>Applied Job</th>
+                                                    <th>Offer Description</th>
+                                                    <th>Candidate Cv</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody  *ngIf="role === 'Super Admin' || role === 'Sub Admin'">
+                                                <tr *ngFor="let app of listApplication">
+                                                    <th>{{app.id}}</th>
+                                                    <td>{{app.candidate.firstName}} {{app.candidate.lastName}}</td>
+                                                    <td>{{app.offer.socName}}</td>
+                                                    <td>{{app.offer.description}}</td>
+                                                    <td><button class="btn btn-primary" (click)="openCV(app.cv)">
+                                                        View CV
+                                                    </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                         <!-- CV Popup Modal -->
+                                    <div class="modal fade" id="cvModal" tabindex="-1" aria-labelledby="cvModalLabel"
+                                    aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="cvModalLabel">Candidate CV</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <img [src]="selectedCV" *ngIf="selectedCV" class="img-fluid"
+                                                    alt="CV" height="500" width="500">
+                                                <p *ngIf="!selectedCV">No CV available</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secodary"
+                                                    data-bs-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    </div> <!-- end .table-responsive-->
+                                </div> <!-- end card-body -->
+                            </div> <!-- end card -->
+                        </div> <!-- end col -->
+                    </div> <!-- end row -->
+                </div> <!-- container -->
+                <app-footer></app-footer>
+            </div> <!-- content -->
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+</body>
+</html>

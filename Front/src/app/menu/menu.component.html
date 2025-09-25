@@ -1,0 +1,142 @@
+<nav class="navbar fixed right-0 left-0 top-0  px-5 lg:px-24 transition-all duration-500 ease shadow-lg shadow-gray-200/20 bg-white border-gray-200 dark:bg-neutral-800 z-40 dark:shadow-neutral-900"
+    id="navbar">
+    <div class="mx-auto container-fluid">
+        <div class="flex flex-wrap items-center justify-between mx-auto">
+            <a routerLink="/home" class="flex items-center">
+                <img src="assets/images/Logo-dark.png" alt="" class="logo h-[25px] block dark:hidden">
+                <img src="assets/images/Logo-light.png" alt="" class="logo h-[25px] hidden dark:block">
+            </a>
+
+
+
+            <!-- From Uiverse.io by Galahhad -->
+            <div class="flex items-center lg:order-2">
+
+                <div>
+                    <div class="fixed transition-all duration-300 ease-linear top-[27.5rem] switcher"
+                        id="style-switcher">
+
+
+                        <div class="flex justify-center mt-2">
+                            <a href="javascript: void(0);" id="mode"
+                                class="z-40 px-6 py-2 font-normal text-white transition-all duration-300 ease-linear rounded text-14 bg-zinc-800">
+                                <i class="hidden text-xl uil uil-brightness dark:text-white dark:inline-block"></i>
+                                <i class="inline-block text-xl uil uil-moon dark:text-zinc-800 dark:hidden"></i>
+                            </a>
+                        </div>
+
+                    </div>
+                    <!-- light-dark mode button -->
+                    <!-- New mode button using Uiverse toggle -->
+                    <label class="bb8-toggle fixed z-40 flex flex-col gap-3 px-4 py-3 font-normal text-white 
+                    group-data-[theme-color=]:bg-violet-500 group-data-[theme-color=sky]:bg-sky-500 
+                    group-data-[theme-color=red]:bg-red-500 group-data-[theme-color=green]:bg-green-500 
+                    group-data-[theme-color=pink]:bg-pink-500 group-data-[theme-color=blue]:bg-blue-500 
+                    top-20 text-14 ltr:rounded-r rtl:rounded-l">
+                        <input class="bb8-toggle__checkbox" type="checkbox" onchange="changeMode()">
+                        <div class="bb8-toggle__container">
+                            <div class="bb8-toggle__scenery">
+                                <div class="bb8-toggle__star"></div>
+                                <div class="bb8-toggle__star"></div>
+                                <div class="bb8-toggle__star"></div>
+                                <div class="bb8-toggle__star"></div>
+                                <div class="bb8-toggle__star"></div>
+                                <div class="bb8-toggle__star"></div>
+                                <div class="bb8-toggle__star"></div>
+                                <div class="tatto-1"></div>
+                                <div class="tatto-2"></div>
+                                <div class="gomrassen"></div>
+                                <div class="hermes"></div>
+                                <div class="chenini"></div>
+                                <div class="bb8-toggle__cloud"></div>
+                                <div class="bb8-toggle__cloud"></div>
+                                <div class="bb8-toggle__cloud"></div>
+                            </div>
+                            <div class="bb8">
+                                <div class="bb8__head-container">
+                                    <div class="bb8__antenna"></div>
+                                    <div class="bb8__antenna"></div>
+                                    <div class="bb8__head"></div>
+                                </div>
+                                <div class="bb8__body"></div>
+                            </div>
+                            <div class="artificial__hidden">
+                                <div class="bb8__shadow"></div>
+                            </div>
+                        </div>
+                    </label>
+
+                    <div class="relative dropdown">
+
+                        <ul class="loginbtn z-50 hidden list-none bg-white border rounded shadow-lg dropdown-menu dark:bg-neutral-800"
+                            id="profile/log" aria-labelledby="navNotifications">
+                            <li class="p-2 dropdown-item group/dropdown dark:text-gray-300">
+                                <a class="text-15 font-medium text-gray-800 group-data-[theme-color=violet]:group-hover/dropdown:text-violet-500 group-data-[theme-color=sky]:group-hover/dropdown:text-sky-500 group-data-[theme-color=red]:group-hover/dropdown:text-red-500 group-data-[theme-color=green]:group-hover/dropdown:text-green-500 group-data-[theme-color=pink]:group-hover/dropdown:text-pink-500 group-data-[theme-color=blue]:group-hover/dropdown:text-blue-500 group-hover:pl-1.5 transition-all duration-300 ease-in dark:text-gray-50"
+                                    href="profile.html">My Profile</a>
+                            </li>
+
+                            <li class="p-2 dropdown-item group/dropdown dark:text-gray-300">
+                                <a class="text-15 font-medium text-gray-800 group-data-[the&me-color=violet]:group-hover/dropdown:text-violet-500 group-data-[theme-color=sky]:group-hover/dropdown:text-sky-500 group-data-[theme-color=red]:group-hover/dropdown:text-red-500 group-data-[theme-color=green]:group-hover/dropdown:text-green-500 group-data-[theme-color=pink]:group-hover/dropdown:text-pink-500 group-data-[theme-color=blue]:group-hover/dropdown:text-blue-500 group-hover:pl-1.5 transition-all duration-300 ease-in dark:text-gray-50"
+                                    href="/home" (click)="logout()">Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="loginbtn relative dropdown">
+                        <div *ngIf="IsloggedIn">
+                            <button class="flex  dropdown-toggle">
+                                <img class="w-8 h-8 rounded-full ltr:xl:mr-2 rtl:xl:ml-2" src="assets/images/client.jpg"
+                                    alt="Header Avatar">
+                                <span class="hidden fw-medium xl:block dark:text-gray-50">{{this.userDetails.firstName}}
+                                    {{this.userDetails.lastName}}</span>
+                            </button>
+                            <ul class="loginbtn z-50 hidden list-none bg-white border rounded shadow-lg dropdown-menu dark:bg-neutral-800"
+                                id="profile/log" aria-labelledby="navNotifications">
+
+                                <li class="p-2 dropdown-item group/dropdown dark:text-gray-300">
+                                    <a class="text-15 font-medium text-gray-800 group-data-[the&me-color=violet]:group-hover/dropdown:text-violet-500 group-data-[theme-color=sky]:group-hover/dropdown:text-sky-500 group-data-[theme-color=red]:group-hover/dropdown:text-red-500 group-data-[theme-color=green]:group-hover/dropdown:text-green-500 group-data-[theme-color=pink]:group-hover/dropdown:text-pink-500 group-data-[theme-color=blue]:group-hover/dropdown:text-blue-500 group-hover:pl-1.5 transition-all duration-300 ease-in dark:text-gray-50"
+                                        routerLink="/home" (click)="logout()">Logout</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <button class="menubtn" routerLink="" *ngIf="!IsloggedIn">
+                            <span>Login</span><i></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="navbar-collapse"
+                class="navbar-res items-center justify-between w-full text-sm lg:flex lg:w-auto lg:order-1 group-focus:[.navbar-toggler]:block hidden">
+                <ul class="mainmenu flex flex-col items-start mt-5 mb-10 font-medium lg:mt-0 lg:mb-0 lg:items-center lg:flex-row"
+                    id="navigation-menu">
+                    <li>
+                        <button class="menubtn home" routerLink="/home">
+                            <span>Home </span><i></i>
+
+                        </button>
+                    <li>
+                        <button class="menubtn" routerLink="/about">
+                            <span>About Us</span><i></i>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="menubtn" routerLink="/offer">
+                            <span>Offers</span><i></i>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="menubtn" routerLink="/contact">
+                            <span>Contact</span><i></i>
+                        </button>
+                    </li>
+                    <li [ngClass]="{'invisible': !IsloggedIn}">
+                        <button class="menubtn" routerLink="/myApplication">
+                            <span>My Applications</span><i></i>
+                        </button>
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
